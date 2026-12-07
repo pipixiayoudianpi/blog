@@ -5,7 +5,6 @@ description: 从 GitHub Desktop 到命令行发 PR，一周的学习路径和 5 
 tags: [命令行, Git]
 ---
 
-# Week 1 走完，我的命令行 + Git 指南（含踩坑）
 
 > 写给：用 GUI 工具但想学命令行的前端 / Vue 开发者
 > 阅读时间：约 8 分钟

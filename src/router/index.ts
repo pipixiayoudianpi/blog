@@ -36,7 +36,12 @@ export const router = createRouter({
     },
   ],
   // 跳转到新页面时回到顶部；浏览器后退时恢复原来的滚动位置
-  scrollBehavior(_to, _from, savedPosition) {
-    return savedPosition ?? { top: 0 };
+  scrollBehavior(to, _from, savedPosition) {
+    // 浏览器前进、后退：回到原来的位置
+    if (savedPosition) return savedPosition;
+    // 地址里带 #标题id：平滑滚动到那个标题
+    if (to.hash) return { el: to.hash, behavior: "smooth" };
+    // 其他情况：回到顶部
+    return { top: 0 };
   },
 });
