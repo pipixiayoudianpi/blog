@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { posts, getPost, getPostContent } from "@/utils/posts";
 import NotFoundView from "@/views/NotFoundView.vue";
 import { useToc } from "@/composables/useToc";
+import PostInfo from "@/components/PostInfo.vue";
 
 // 文章目录，切换文章时重新收集
 const { items: toc } = useToc("article-body", () => slug);
@@ -24,39 +25,34 @@ const olderPost = computed(() =>
 
 <template>
     <article v-if="post && content">
-        <header class="mb-10 pb-6 border-b">
+        <header class="mb-10 pb-6 border-b dark:border-gray-700">
             <h1 class="text-3xl font-bold leading-tight">{{ post.title }}</h1>
-            <div class="mt-3 flex flex-wrap items-center gap-3 text-sm text-gray-400">
-                <time :datetime="post.date">{{ post.date }}</time>
-                <span v-for="tag in post.tags" :key="tag" class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">
-                    {{ tag }}
-                </span>
-            </div>
+            <<PostInfo class="mt-3" :date="post.date" :tags="post.tags" />
         </header>
 
-        <nav v-if="toc.length > 1" class="mb-10 p-4 rounded-lg bg-gray-50 text-sm">
+        <nav v-if="toc.length > 1" class="mb-10 p-4 rounded-lg bg-gray-50 dark:bg-gray-800 text-sm">
             <p class="font-semibold mb-2">目录</p>
             <ul class="space-y-1">
                 <li v-for="item in toc" :key="item.id" :class="item.level === 3 ? 'pl-4' : ''">
-                    <RouterLink :to="{ hash: `#${item.id}` }" class="text-gray-600 hover:text-blue-600">
+                    <RouterLink :to="{ hash: `#${item.id}` }" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">
                         {{ item.text }}
                     </RouterLink>
                 </li>
             </ul>
         </nav>
         
-        <div ref="article-body" class="prose !max-w-none">
+        <div ref="article-body" class="prose dark:prose-invert !max-w-none">
             <component :is="content" />
         </div>
 
-        <nav class="mt-16 pt-6 border-t flex justify-between gap-4 text-sm">
+        <nav class="mt-16 pt-6 border-t dark:border-gray-700 flex justify-between gap-4 text-sm">
             <RouterLink v-if="olderPost" :to="{ name: 'post-detail', params: { slug: olderPost.slug } }"
-                class="text-blue-600 hover:underline">
+                class="text-blue-600 dark:text-blue-400 hover:underline">
                 ← {{ olderPost.title }}
             </RouterLink>
             <span v-else></span>
             <RouterLink v-if="newerPost" :to="{ name: 'post-detail', params: { slug: newerPost.slug } }"
-                class="text-right text-blue-600 hover:underline">
+                class="text-right text-blue-600 dark:text-blue-400 hover:underline">
                 {{ newerPost.title }} →
             </RouterLink>
         </nav>

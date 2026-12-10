@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>我的博客</title>
+    <script>
+      // 页面渲染之前就决定亮色还是暗色，避免先闪一下白屏
+      (function () {
+        var saved = localStorage.getItem("blog:theme");
+        var dark = saved ?
+          saved === "dark" :
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (dark) document.documentElement.classList.add("dark");
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

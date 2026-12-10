@@ -1,5 +1,10 @@
-/* Markdown 正文里由 Shiki 生成的代码块 */
-.prose pre.shiki {
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
+/* 暗色模式：代码块改用 Shiki 的暗色主题 */
+html.dark .shiki,
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+html.dark .prose pre.shiki {
+  border-color: #374151;
 }

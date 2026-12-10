@@ -8,7 +8,7 @@ const latestPosts = posts.slice(0, 3);
 <template>
     <section class="space-y-4">
         <h1 class="text-3xl font-bold">你好 👋</h1>
-        <p class="text-gray-600 leading-relaxed">
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
             前端工程师，正在从 toB SaaS 前端转型 AI 应用前端。这里记录我的学习过程和踩过的坑。
         </p>
     </section>
@@ -19,7 +19,7 @@ const latestPosts = posts.slice(0, 3);
                 <PostItem :post="post"></PostItem>
             </li>
         </ul>
-        <RouterLink to="/posts" class="inline-block text-blue-600 hover:underline">
+        <RouterLink to="/posts" class="inline-block text-blue-600 dark:text-blue-400 hover:underline">
             全部文章 →
         </RouterLink>
     </section>

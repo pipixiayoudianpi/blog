@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { PostSummary } from "@/types/post";
+import PostInfo from "@/components/PostInfo.vue";
+
 defineProps<{
     post: PostSummary;
 }>();
@@ -7,16 +9,11 @@ defineProps<{
 <template>
     <article>
         <RouterLink :to="{ name: 'post-detail', params: { slug: post.slug } }"
-            class="text-xl font-semibold hover:text-blue-600">
+            class="text-xl font-semibold hover:text-blue-600 dark:hover:text-blue-400">
             {{ post.title }}
         </RouterLink>
-        <div class="mt-1 flex items-center gap-3 text-sm text-gray-400">
-            <time :datetime="post.date">{{ post.date }}</time>
-            <span v-for="tag in post.tags" :key="tag" class="px-2 py-0.5 rounded bg-gray-100 text-gray-500">
-                {{ tag }}
-            </span>
-        </div>
-        <p v-if="post.description" class="mt-2 text-gray-600 leading-relaxed">
+        <PostInfo class="mt-1" :date="post.date" :tags="post.tags" />
+        <p v-if="post.description" class="mt-2 text-gray-600 dark:text-gray-300 leading-relaxed">
             {{ post.description }}
         </p>
     </article>
